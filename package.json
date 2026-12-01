@@ -4,8 +4,10 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run reference:build && vite",
+    "build": "npm run reference:build && tsc -b && vite build",
+    "reference:build": "python3 tools/build_reference.py",
+    "reference:offline": "python3 tools/build_reference.py --offline",
     "preview": "vite preview"
   },
   "dependencies": {

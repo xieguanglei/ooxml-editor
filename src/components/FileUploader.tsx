@@ -73,7 +73,7 @@ export function FileUploader() {
   }, [handleFile]);
 
   return (
-    <div className="h-screen w-screen flex items-center justify-center bg-neutral-900">
+    <div className="h-full w-full flex items-center justify-center bg-neutral-900">
       <div
         className={`
           w-96 h-64 border-2 border-dashed rounded-lg

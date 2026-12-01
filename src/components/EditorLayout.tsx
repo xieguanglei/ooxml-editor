@@ -17,7 +17,7 @@ export function EditorLayout() {
   }, []);
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-neutral-900 overflow-hidden">
+    <div className="h-full w-full flex flex-col bg-neutral-900 overflow-hidden">
       {/* 工具栏 */}
       <Toolbar onSearchChange={handleSearchChange} />
 

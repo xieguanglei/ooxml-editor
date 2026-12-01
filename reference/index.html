@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOXML 元素字典</title>
+<link rel="stylesheet" href="./reference.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>OOXML 元素字典</h1>
+    <form id="search" hidden>
+      <input id="query" aria-label="搜索名称或元素路径" placeholder="输入元素名、属性名或路径" spellcheck="false" autocomplete="off">
+      <select id="profile" aria-label="Schema 体系">
+        <option value="all">全部体系</option><option value="strict">Strict</option>
+        <option value="transitional">Transitional</option><option value="opc">OPC</option>
+      </select>
+      <select id="category" aria-label="查询对象">
+        <option value="elements">元素</option><option value="attributes">属性</option>
+        <option value="types">类型</option><option value="groups">元素组</option>
+        <option value="attribute_groups">属性组</option>
+      </select>
+      <button class="primary" type="submit">查询</button>
+    </form>
+    <div class="examples" id="examples" aria-label="查询示例"></div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p>此字典的搜索需要启用 JavaScript。</p></noscript>
+  <p id="status" role="status" hidden></p>
+  <section id="home" class="panel" hidden></section>
+  <div id="layout" hidden>
+    <aside id="matches" class="panel" aria-label="查询结果">
+      <h3 id="match-count"></h3><div id="results"></div>
+    </aside>
+    <article id="entry" class="panel" aria-label="词条详情"></article>
+  </div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

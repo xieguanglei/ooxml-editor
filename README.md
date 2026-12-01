@@ -1,46 +1,32 @@
-# OOXML Editor
+# OOXML 工具
 
-一个纯前端的 OOXML 文件编辑器，可以预览和编辑 Office 文档（.docx, .xlsx, .pptx）的内部 XML 结构。
+在同一个 GitHub Pages 站点使用 [编辑器](https://xieguanglei.github.io/ooxml-editor/) 和 [元素字典](https://xieguanglei.github.io/ooxml-editor/reference/)。
 
-## 功能特性
+- **编辑器**在浏览器内打开 `.docx`、`.xlsx` 和 `.pptx`，浏览文件树、编辑 XML、预览图片，并重新打包下载。
+- **元素字典**按名称或元素路径查找 Strict、Transitional 和 OPC 声明。词条包含子元素、父元素、属性、XSD 内容模型和原始定义。可以试试 `w:r/w:rPr`、`s:worksheet` 或 `ct:Types`。
 
-- 📁 **文件上传**：支持拖拽或点击上传 OOXML 文件
-- 🌲 **目录树浏览**：可折叠的目录树，展示文件内部结构
-- ✏️ **XML 编辑**：带语法高亮和代码折叠的 XML 编辑器
-- 🖼️ **图片预览**：支持 PNG、JPEG、GIF、WebP 格式
-- 🔍 **搜索功能**：在 XML 内容中搜索
-- 💾 **下载保存**：修改后重新打包下载
+## 本地开发
 
-## 技术栈
+需要 Node.js、Python 3.11+ 和 `lxml`。仓库包含 pnpm 8 锁文件。
 
-- **框架**: React 18 + TypeScript
-- **构建**: Vite
-- **样式**: Tailwind CSS
-- **编辑器**: CodeMirror 6
-- **ZIP 处理**: JSZip
-
-## 开发
-
-```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
-npm run dev
-
-# 构建生产版本
-npm run build
+```sh
+pnpm install --frozen-lockfile
+python3 -m pip install -r tools/requirements.txt
+pnpm dev
 ```
 
-## 使用说明
+开发服务器提供 `/ooxml-editor/` 和 `/ooxml-editor/reference/`。运行 `pnpm build` 生成 `dist/`，再运行 `pnpm preview` 预览生产产物。
 
-1. 打开应用后，拖拽或点击上传一个 OOXML 文件
-2. 在左侧目录树中浏览文件结构
-3. 点击文件查看/编辑内容
-4. 修改完成后点击"下载"按钮保存
+## XSD 语料与发布
 
-## 注意事项
+[来源清单](schema/sources.json) 记录输入文件的 SHA-256、官方发布包和包内路径。普通开发和发布直接读取 `schema/sources/` 中检入的 XSD 和依赖。Python 校验这些文件并生成查询索引、来源清单和原始 XSD 静态资源，Vite 将它们与两个页面一起输出到 `dist/`。
 
-- 修改 XML 文件后无需手动保存，下载时会自动包含所有更改
-- 不支持编辑的文件格式（如 .bin）会显示提示信息
-- 破坏性修改可能导致 Office 无法打开文件
+更新 ECMA-376 语料时，把经过核对的官方 ZIP 放在同一个本地目录。若升级标准版本，同步更新 [生成器](tools/build_reference.py) 中的发布包文件名，然后运行：
+
+```sh
+python3 tools/build_reference.py --extract-from /path/to/ecma-zips
+```
+
+检查并提交 `schema/` 下的更新。推送 `main` 后，[部署工作流](.github/workflows/deploy.yml) 会构建并发布站点。工作流也会上传 `ooxml-reference-offline` 制品，内含独立字典、原始 XSD 和 SQLite 数据库。也可以在本地运行 `pnpm reference:offline`，然后打开 `reference-offline/index.html`。
+
+元素字典查询的是 XSD 声明。字典的「发布包和编译诊断」记录原始语料在编译时产生的诊断。

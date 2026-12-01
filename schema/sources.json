@@ -1,0 +1,403 @@
+{
+  "releases": [
+    {
+      "part": 1,
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-1_5th_edition_december_2016.zip",
+      "archive": "ECMA-376-1_5th_edition_december_2016.zip",
+      "sha256": "9d0bcad9cf06054785b03762fcfadbf6bab7e54a5f9d69434e34b7fd464d4129",
+      "entries": [
+        "Ecma Office Open XML Part 1 - Fundamentals And Markup Language Reference.pdf",
+        "OfficeOpenXML-DrawingMLGeometries.zip",
+        "OfficeOpenXML-RELAXNG-Strict.zip",
+        "OfficeOpenXML-SpreadsheetMLStyles.zip",
+        "OfficeOpenXML-WordprocessingMLArtBorders.zip",
+        "OfficeOpenXML-XMLSchema-Strict.zip"
+      ],
+      "xsd_count": 21
+    },
+    {
+      "part": 2,
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-2_5th_edition_december_2021.zip",
+      "archive": "ECMA-376-2_5th_edition_december_2021.zip",
+      "sha256": "1d489dc491168ea1f9e9a59063acc8dd5f02b4ad1d21aa7ec19ba9a58d020c70",
+      "entries": [
+        "Ecma Office Open XML Part 2 - Open Packaging Conventions.pdf",
+        "OpenPackagingConventions-RELAXNG.zip",
+        "OpenPackagingConventions-XMLSchema.zip"
+      ],
+      "xsd_count": 4
+    },
+    {
+      "part": 3,
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-3_5th_edition_december_2015.zip",
+      "archive": "ECMA-376-3_5th_edition_december_2015.zip",
+      "sha256": "42294159fbbbe9393ccadac95b859d7729cc68d908898bcbe31034dda059daa8",
+      "entries": [
+        "Ecma Office Open XML Part 3 - Markup Compatibility and Extensibility.pdf"
+      ],
+      "xsd_count": 0
+    },
+    {
+      "part": 4,
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-376-4_5th_edition_december_2016.zip",
+      "archive": "ECMA-376-4_5th_edition_december_2016.zip",
+      "sha256": "bd25da1109f73762356596918bf5ff8b74a1331642dba5f1c1d1dfc6bed34ecd",
+      "entries": [
+        "Ecma Office Open XML Part 4 - Transitional Migration Features.pdf",
+        "OfficeOpenXML-RELAXNG-Transitional.zip",
+        "OfficeOpenXML-XMLSchema-Transitional.zip"
+      ],
+      "xsd_count": 26
+    }
+  ],
+  "profiles": {
+    "strict": {
+      "files": {
+        "dml-chart.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-chart.xsd",
+          "sha256": "189b9631129a7d6c9f971b42b94c8942d260f11f81615f427db059bbf442cdc3",
+          "path": "sources/xsd/strict/dml-chart.xsd"
+        },
+        "dml-chartDrawing.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-chartDrawing.xsd",
+          "sha256": "1943abd37970b25b355890f183c19a3b1a9b67a1420633030eb50ed5b278bec7",
+          "path": "sources/xsd/strict/dml-chartDrawing.xsd"
+        },
+        "dml-diagram.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-diagram.xsd",
+          "sha256": "179cd2fa4b981e1e2faa9ce99bb18c5d4d896dc1edb144af50f5cc8c52eb8569",
+          "path": "sources/xsd/strict/dml-diagram.xsd"
+        },
+        "dml-lockedCanvas.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-lockedCanvas.xsd",
+          "sha256": "9c3038dd6ccc3472378be0e7c4e3e34013ee7a5619555e7463dd6d7e1d9bde1e",
+          "path": "sources/xsd/strict/dml-lockedCanvas.xsd"
+        },
+        "dml-main.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-main.xsd",
+          "sha256": "078871240cff323ddd22a395281421b737fa61508fd39ffaa2947ba2bc01175e",
+          "path": "sources/xsd/strict/dml-main.xsd"
+        },
+        "dml-picture.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-picture.xsd",
+          "sha256": "d36c91b21f80ec504cd05d40737e7e2104713d8ed7c6c8af51e5c6b778fd667c",
+          "path": "sources/xsd/strict/dml-picture.xsd"
+        },
+        "dml-spreadsheetDrawing.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-spreadsheetDrawing.xsd",
+          "sha256": "1135493946a4d86773f1421e3453fa94bdebe575f6746e0b09a716360b44b925",
+          "path": "sources/xsd/strict/dml-spreadsheetDrawing.xsd"
+        },
+        "dml-wordprocessingDrawing.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!dml-wordprocessingDrawing.xsd",
+          "sha256": "725d64911076b34f1b2d60004cd14866fc0a399ab9808dc09415197a9e4dd144",
+          "path": "sources/xsd/strict/dml-wordprocessingDrawing.xsd"
+        },
+        "pml.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!pml.xsd",
+          "sha256": "63f991936d4b11ecdab09442043d2806f1b19383e6c49b13c64186bcf485fb0b",
+          "path": "sources/xsd/strict/pml.xsd"
+        },
+        "shared-additionalCharacteristics.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-additionalCharacteristics.xsd",
+          "sha256": "2642f009105af888c2374aa550593d7bccc0a953579a4ff70b9a2fbbb76757b2",
+          "path": "sources/xsd/strict/shared-additionalCharacteristics.xsd"
+        },
+        "shared-bibliography.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-bibliography.xsd",
+          "sha256": "380653d1a4e9760717c33c4d643a042d7f22d070ef012fac51d3fced3ffe36dd",
+          "path": "sources/xsd/strict/shared-bibliography.xsd"
+        },
+        "shared-commonSimpleTypes.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-commonSimpleTypes.xsd",
+          "sha256": "02df434395eb22d0e13aa2f6445b7f7fbecd3687c6dff238823bbdd3bd9cdf6a",
+          "path": "sources/xsd/strict/shared-commonSimpleTypes.xsd"
+        },
+        "shared-customXmlDataProperties.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-customXmlDataProperties.xsd",
+          "sha256": "e5679dbc139f9e192b7754863401f6a429002c10d8189ed68237c4972080125c",
+          "path": "sources/xsd/strict/shared-customXmlDataProperties.xsd"
+        },
+        "shared-customXmlSchemaProperties.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-customXmlSchemaProperties.xsd",
+          "sha256": "32034ef469e73047751ca00f88c4b6e62dd47a7a655b72daf7f95a1c5015f228",
+          "path": "sources/xsd/strict/shared-customXmlSchemaProperties.xsd"
+        },
+        "shared-documentPropertiesCustom.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-documentPropertiesCustom.xsd",
+          "sha256": "e04e42fb42404c6e9025fe235b67b0f726b5735d62ac799ec4dca0fa67e99b04",
+          "path": "sources/xsd/strict/shared-documentPropertiesCustom.xsd"
+        },
+        "shared-documentPropertiesExtended.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-documentPropertiesExtended.xsd",
+          "sha256": "62fbc970cd9f08faad142e59085c3656b5248fd97039d9bc35d24c31f032fb62",
+          "path": "sources/xsd/strict/shared-documentPropertiesExtended.xsd"
+        },
+        "shared-documentPropertiesVariantTypes.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-documentPropertiesVariantTypes.xsd",
+          "sha256": "105b7556e4d40ff808410764b4e31193fceb0f5b73191517c45166e0403d8cf6",
+          "path": "sources/xsd/strict/shared-documentPropertiesVariantTypes.xsd"
+        },
+        "shared-math.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-math.xsd",
+          "sha256": "4c6e2aaed399993c80e67e848752dd9c0e177a8b671cf792f0c820496d037823",
+          "path": "sources/xsd/strict/shared-math.xsd"
+        },
+        "shared-relationshipReference.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!shared-relationshipReference.xsd",
+          "sha256": "82409aacec09c8672eec2f8d7e44bec10c450649f31603659a8229b122a01163",
+          "path": "sources/xsd/strict/shared-relationshipReference.xsd"
+        },
+        "sml.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!sml.xsd",
+          "sha256": "dc4b61faf2b62d2caf875faf40bb14a8f3c0cf3dc52763a2db394a28e79634b4",
+          "path": "sources/xsd/strict/sml.xsd"
+        },
+        "wml.xsd": {
+          "part": 1,
+          "member": "OfficeOpenXML-XMLSchema-Strict.zip!wml.xsd",
+          "sha256": "44fc2233c5df2cfbe0b3b50e7024bd8412ec99dfe7176313ef58845fdec5498d",
+          "path": "sources/xsd/strict/wml.xsd"
+        },
+        "xml.xsd": {
+          "url": "https://www.w3.org/2001/xml.xsd",
+          "sha256": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+          "path": "sources/dependencies/xml.xsd"
+        }
+      }
+    },
+    "opc": {
+      "files": {
+        "dc.xsd": {
+          "url": "https://www.dublincore.org/schemas/xmls/qdc/2003/04/02/dc.xsd",
+          "sha256": "bc1d454db1bb20dfb1867a3fe0cf007775fc4afa33a5df425c12d854f049f1f6",
+          "path": "sources/dependencies/dc.xsd"
+        },
+        "dcmitype.xsd": {
+          "url": "https://www.dublincore.org/schemas/xmls/qdc/2003/04/02/dcmitype.xsd",
+          "sha256": "4980845d0bedcf45e707fa64eb47492ae4f95ac4ae42f5c3c68b58c0bc9e8e49",
+          "path": "sources/dependencies/dcmitype.xsd"
+        },
+        "dcterms.xsd": {
+          "url": "https://www.dublincore.org/schemas/xmls/qdc/2003/04/02/dcterms.xsd",
+          "sha256": "6328c8b574c166f8ebc28d07231e6ee47121e9791689b70c3afa665f22099fed",
+          "path": "sources/dependencies/dcterms.xsd"
+        },
+        "opc-contentTypes.xsd": {
+          "part": 2,
+          "member": "OpenPackagingConventions-XMLSchema.zip!opc-contentTypes.xsd",
+          "sha256": "49ec1c03440a9b5590e69acdf92b200fe133697de0b05f43a129fb94d1885026",
+          "path": "sources/xsd/opc/opc-contentTypes.xsd"
+        },
+        "opc-coreProperties.xsd": {
+          "part": 2,
+          "member": "OpenPackagingConventions-XMLSchema.zip!opc-coreProperties.xsd",
+          "sha256": "69688ea15f82a870053b9a60c79359063dbcfeec9cdabafabad51a53934bc35b",
+          "path": "sources/xsd/opc/opc-coreProperties.xsd"
+        },
+        "opc-digSig.xsd": {
+          "part": 2,
+          "member": "OpenPackagingConventions-XMLSchema.zip!opc-digSig.xsd",
+          "sha256": "ee7e7e1b9a1340536e25e87c8650a2b90a43b0e67d02d6746cd430048b3c1439",
+          "path": "sources/xsd/opc/opc-digSig.xsd"
+        },
+        "opc-relationships.xsd": {
+          "part": 2,
+          "member": "OpenPackagingConventions-XMLSchema.zip!opc-relationships.xsd",
+          "sha256": "607ffb6879cf5d5d765bfdfb2548f3f427ea964ddee6d08a15f0dc781749866d",
+          "path": "sources/xsd/opc/opc-relationships.xsd"
+        },
+        "xml.xsd": {
+          "url": "https://www.w3.org/2001/xml.xsd",
+          "sha256": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+          "path": "sources/dependencies/xml.xsd"
+        }
+      }
+    },
+    "transitional": {
+      "files": {
+        "dml-chart.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-chart.xsd",
+          "sha256": "4de4390a26e7e44e682ed98b39872cce2620f807f5b0de421567a43f74526388",
+          "path": "sources/xsd/transitional/dml-chart.xsd"
+        },
+        "dml-chartDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-chartDrawing.xsd",
+          "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+          "path": "sources/xsd/transitional/dml-chartDrawing.xsd"
+        },
+        "dml-diagram.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-diagram.xsd",
+          "sha256": "809f77f658f71e10f5cfbf99e25c895a23a4e62c81210b59a2fe8c7fb24849d2",
+          "path": "sources/xsd/transitional/dml-diagram.xsd"
+        },
+        "dml-lockedCanvas.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-lockedCanvas.xsd",
+          "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+          "path": "sources/xsd/transitional/dml-lockedCanvas.xsd"
+        },
+        "dml-main.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-main.xsd",
+          "sha256": "6978ba7e889070b0c3cb5b546b23e5a6c3516134afc53b87a21f482ca33f3858",
+          "path": "sources/xsd/transitional/dml-main.xsd"
+        },
+        "dml-picture.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-picture.xsd",
+          "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+          "path": "sources/xsd/transitional/dml-picture.xsd"
+        },
+        "dml-spreadsheetDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-spreadsheetDrawing.xsd",
+          "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+          "path": "sources/xsd/transitional/dml-spreadsheetDrawing.xsd"
+        },
+        "dml-wordprocessingDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!dml-wordprocessingDrawing.xsd",
+          "sha256": "2dbfd4719505bf39b568005994a433997cbeac59cebc9d4867d564c94e9ba03a",
+          "path": "sources/xsd/transitional/dml-wordprocessingDrawing.xsd"
+        },
+        "pml.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!pml.xsd",
+          "sha256": "39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0",
+          "path": "sources/xsd/transitional/pml.xsd"
+        },
+        "shared-additionalCharacteristics.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-additionalCharacteristics.xsd",
+          "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+          "path": "sources/xsd/transitional/shared-additionalCharacteristics.xsd"
+        },
+        "shared-bibliography.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-bibliography.xsd",
+          "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+          "path": "sources/xsd/transitional/shared-bibliography.xsd"
+        },
+        "shared-commonSimpleTypes.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-commonSimpleTypes.xsd",
+          "sha256": "48675c4f82f6b097434d4b7e313635b790257cca58fa90dd0e8f19c9affa18ed",
+          "path": "sources/xsd/transitional/shared-commonSimpleTypes.xsd"
+        },
+        "shared-customXmlDataProperties.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-customXmlDataProperties.xsd",
+          "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+          "path": "sources/xsd/transitional/shared-customXmlDataProperties.xsd"
+        },
+        "shared-customXmlSchemaProperties.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-customXmlSchemaProperties.xsd",
+          "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+          "path": "sources/xsd/transitional/shared-customXmlSchemaProperties.xsd"
+        },
+        "shared-documentPropertiesCustom.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-documentPropertiesCustom.xsd",
+          "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+          "path": "sources/xsd/transitional/shared-documentPropertiesCustom.xsd"
+        },
+        "shared-documentPropertiesExtended.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-documentPropertiesExtended.xsd",
+          "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+          "path": "sources/xsd/transitional/shared-documentPropertiesExtended.xsd"
+        },
+        "shared-documentPropertiesVariantTypes.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-documentPropertiesVariantTypes.xsd",
+          "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+          "path": "sources/xsd/transitional/shared-documentPropertiesVariantTypes.xsd"
+        },
+        "shared-math.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-math.xsd",
+          "sha256": "132e44dc10f2959e3f585584e5d82e7b2e329691e3010646e497710bd9774152",
+          "path": "sources/xsd/transitional/shared-math.xsd"
+        },
+        "shared-relationshipReference.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!shared-relationshipReference.xsd",
+          "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+          "path": "sources/xsd/transitional/shared-relationshipReference.xsd"
+        },
+        "sml.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!sml.xsd",
+          "sha256": "495debc8fa967b77ed37799747b049832f2c95b2ecdb9f19ddcd68f8c9f96ab9",
+          "path": "sources/xsd/transitional/sml.xsd"
+        },
+        "vml-main.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!vml-main.xsd",
+          "sha256": "335e9ecd40bb594ec4b916ac8c7b9eead4e16fe1b79f9d4105fdb1c43b66bb1c",
+          "path": "sources/xsd/transitional/vml-main.xsd"
+        },
+        "vml-officeDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!vml-officeDrawing.xsd",
+          "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+          "path": "sources/xsd/transitional/vml-officeDrawing.xsd"
+        },
+        "vml-presentationDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!vml-presentationDrawing.xsd",
+          "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+          "path": "sources/xsd/transitional/vml-presentationDrawing.xsd"
+        },
+        "vml-spreadsheetDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!vml-spreadsheetDrawing.xsd",
+          "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+          "path": "sources/xsd/transitional/vml-spreadsheetDrawing.xsd"
+        },
+        "vml-wordprocessingDrawing.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!vml-wordprocessingDrawing.xsd",
+          "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+          "path": "sources/xsd/transitional/vml-wordprocessingDrawing.xsd"
+        },
+        "wml.xsd": {
+          "part": 4,
+          "member": "OfficeOpenXML-XMLSchema-Transitional.zip!wml.xsd",
+          "sha256": "0f7784b36ddc42950e5ff354cd608b83b60e4de39325d5568913f1225365029b",
+          "path": "sources/xsd/transitional/wml.xsd"
+        },
+        "xml.xsd": {
+          "url": "https://www.w3.org/2001/xml.xsd",
+          "sha256": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+          "path": "sources/dependencies/xml.xsd"
+        }
+      }
+    }
+  }
+}
