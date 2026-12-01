@@ -29,4 +29,5 @@ export function mountSiteNav(current: keyof typeof tools) {
   }
 
   document.body.prepend(nav);
+  return nav;
 }

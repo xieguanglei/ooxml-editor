@@ -17,6 +17,12 @@ pnpm dev
 
 开发服务器提供 `/ooxml-editor/` 和 `/ooxml-editor/reference/`。运行 `pnpm build` 生成 `dist/`，再运行 `pnpm preview` 预览生产产物。
 
+## 安装、离线与更新
+
+在支持安装的浏览器中，可从浏览器菜单将 OOXML 工具安装为应用。首次联网打开任一页面后，Service Worker 会缓存编辑器、字典索引和原始 XSD。缓存完成后，两页都可以离线打开。使用生产预览或 GitHub Pages 可以测试这套流程。
+
+GitHub Actions 构建时用 Workbox 根据资源内容生成 `sw.js`。相同的构建内容会生成相同的 Service Worker。新版下载并通过完整性校验后，页面会显示更新提示，用户可以稍后再处理。点击「更新并刷新」只会刷新当前标签页，编辑器打开文档时会先提示下载需要保留的修改。其他标签页可以继续工作，等合适的时候再刷新。
+
 ## XSD 语料与发布
 
 [来源清单](schema/sources.json) 记录输入文件的 SHA-256、官方发布包和包内路径。普通开发和发布直接读取 `schema/sources/` 中检入的 XSD 和依赖。Python 校验这些文件并生成查询索引、来源清单和原始 XSD 静态资源，Vite 将它们与两个页面一起输出到 `dist/`。

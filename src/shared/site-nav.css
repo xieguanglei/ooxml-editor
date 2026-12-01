@@ -1,6 +1,7 @@
 .site-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 6px 16px;
   border-bottom: 1px solid #383c3b;
@@ -15,19 +16,51 @@
   font-weight: 700;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav button {
   padding: 4px 8px;
   border-radius: 4px;
   color: inherit;
   text-decoration: none;
 }
 
+.site-nav button {
+  border: 1px solid #66746d;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-nav button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .site-nav a:hover,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav button:hover {
   background: #3a4240;
 }
 
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav button:focus-visible {
   outline: 2px solid #b9d9c9;
   outline-offset: 2px;
+}
+
+.site-update,
+.site-update + button {
+  margin-left: auto;
+}
+
+.site-update {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.site-update[hidden],
+.site-update + button[hidden] {
+  display: none;
 }

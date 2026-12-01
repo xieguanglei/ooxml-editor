@@ -748,6 +748,7 @@ def write_offline(data):
     write_database(data, OFFLINE_OUTPUT)
     reference = PROJECT / "reference"
     page = (reference / "index.html").read_text(encoding="utf-8")
+    page = "".join(line for line in page.splitlines(keepends=True) if "%BASE_URL%" not in line)
     css = (reference / "reference.css").read_text(encoding="utf-8")
     script = (reference / "reference.js").read_text(encoding="utf-8")
     index = encode(data).replace("<", "\\u003c")

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "OOXML 工具",
+  "short_name": "OOXML",
+  "description": "编辑 Office XML 和查询 OOXML 元素定义",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#222524",
+  "icons": [
+    { "src": "icons/ooxml-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ooxml-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

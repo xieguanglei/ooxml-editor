@@ -3,11 +3,15 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './style.css';
 import { mountSiteNav } from './shared/site-nav';
+import { registerPwa } from './shared/pwa';
+import type { TreeNode } from './types';
 
-mountSiteNav('editor');
+let openDocument: TreeNode[] | null = null;
+const nav = mountSiteNav('editor');
+void registerPwa(nav, () => openDocument);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <App onDocumentChange={(document) => { openDocument = document; }} />
   </StrictMode>
 );
