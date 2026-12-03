@@ -1,7 +1,7 @@
 export function startReference(data, dataBase) {
   const labels = {strict:"Strict", transitional:"Transitional", opc:"OPC"};
   const categories = {elements:"元素", attributes:"属性", types:"类型", groups:"元素组", attribute_groups:"属性组"};
-  const controls = Object.fromEntries(["query","profile","category","layout","home","results","match-count","entry"].map(id => [id, document.getElementById(id)]));
+  const controls = Object.fromEntries(["query","profile","category","layout","home","results","match-count","entry","examples","trail"].map(id => [id, document.getElementById(id)]));
   const catalogs = {};
 
   function node(tag, text, className) {
@@ -42,24 +42,87 @@ export function startReference(data, dataBase) {
     }
   }
 
-  function state() {
-    const params = new URLSearchParams(location.hash.slice(1));
-    const profile = params.get("profile");
-    const category = params.get("category");
+  function searchStep(query, profile, category, picked = "", pickedProfile = "") {
+    const validCategory = Object.hasOwn(categories, category) ? category : "elements";
     return {
-      query: params.get("q") || "", profile: Object.hasOwn(labels, profile) ? profile : "all",
-      category: Object.hasOwn(categories, category) ? category : "elements",
-      picked: params.get("pick"), pickedProfile: params.get("pickProfile"),
+      query: query.trim(),
+      profile: Object.hasOwn(labels, profile) ? profile : "all",
+      category: query.trimStart().startsWith("@") && validCategory === "elements" ? "attributes" : validCategory,
+      picked,
+      pickedProfile: Object.hasOwn(labels, pickedProfile) ? pickedProfile : "",
     };
   }
-  function navigate(query, profile = "all", category = "elements", picked, pickedProfile) {
-    if (query.startsWith("@") && category === "elements") category = "attributes";
-    const params = new URLSearchParams({q:query, profile, category});
-    if (picked) params.set("pick", picked);
-    if (pickedProfile) params.set("pickProfile", pickedProfile);
-    const next = params.toString();
-    if (location.hash.slice(1) === next) render();
-    else location.hash = next;
+  function state() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const profiles = params.getAll("profile");
+    const categories = params.getAll("category");
+    const picks = params.getAll("pick");
+    const pickedProfiles = params.getAll("pickProfile");
+    const trail = params.getAll("q").map((query, i) =>
+      searchStep(query, profiles[i], categories[i], picks[i], pickedProfiles[i])).filter(step => step.query);
+    const current = trail.at(-1) ?? searchStep("", profiles[0], categories[0]);
+    return { trail, current };
+  }
+  function trailHash(trail, empty = searchStep("")) {
+    const params = new URLSearchParams();
+    const hasPicks = trail.some(step => step.picked);
+    for (const { query, profile, category, picked, pickedProfile } of trail) {
+      params.append("q", query);
+      params.append("profile", profile);
+      params.append("category", category);
+      if (hasPicks) {
+        params.append("pick", picked);
+        params.append("pickProfile", pickedProfile);
+      }
+    }
+    if (!trail.length) {
+      if (empty.profile !== "all") params.set("profile", empty.profile);
+      if (empty.category !== "elements") params.set("category", empty.category);
+    }
+    return params.toString();
+  }
+  function navigate(trail, empty) {
+    const next = trailHash(trail, empty);
+    if (location.hash.slice(1) === next) {
+      render();
+      return;
+    }
+    location.hash = next;
+    window.scrollTo(0, 0);
+  }
+  function pushStep(step) {
+    navigate([...state().trail, step]);
+  }
+  function pickedRecord({ category, picked, pickedProfile }) {
+    const records = data.profiles[pickedProfile]?.[category];
+    return records && Object.hasOwn(records, picked) ? records[picked] : undefined;
+  }
+  function renderTrail(trail) {
+    const nav = controls.trail;
+    const list = nav.querySelector("ol");
+    list.replaceChildren();
+    nav.hidden = !trail.length;
+    for (const [i, step] of trail.entries()) {
+      const item = node("li");
+      if (i) {
+        const separator = node("span", "›");
+        separator.setAttribute("aria-hidden", "true");
+        item.append(separator);
+      }
+      const record = pickedRecord(step);
+      const label = record?.name ? display(step.pickedProfile, record.name) : step.query;
+      if (i === trail.length - 1) {
+        const current = node("span", label);
+        current.setAttribute("aria-current", "page");
+        item.append(current);
+      } else {
+        const link = node("a", label);
+        link.href = "#" + trailHash(trail.slice(0, i + 1));
+        item.append(link);
+      }
+      list.append(item);
+    }
+    nav.scrollLeft = nav.scrollWidth;
   }
   function jump(profile, category, id, title) {
     const record = data.profiles[profile][category][id];
@@ -67,7 +130,7 @@ export function startReference(data, dataBase) {
     const search = record.name ? display(profile, record.name) : "匿名类型";
     const button = node("button", title || search, "chip");
     button.type = "button";
-    button.onclick = () => navigate(search, profile, category, id, profile);
+    button.onclick = () => pushStep(searchStep(search, profile, category, id, profile));
     return button;
   }
   function source(profile, loc) {
@@ -359,11 +422,12 @@ export function startReference(data, dataBase) {
     }
   }
   function render() {
-    const current = state();
+    const { trail, current } = state();
+    renderTrail(trail);
     controls.query.value = current.query;
     controls.profile.value = current.profile;
     controls.category.value = current.category;
-    const query = current.query.trim();
+    const query = current.query;
     controls.home.hidden = Boolean(query);
     controls.layout.hidden = !query;
     if (!query) return;
@@ -374,7 +438,7 @@ export function startReference(data, dataBase) {
       || display(a.profile,a.record.name).localeCompare(display(b.profile,b.record.name))
       || profiles.indexOf(a.profile) - profiles.indexOf(b.profile));
     if (current.picked && current.pickedProfile && profiles.includes(current.pickedProfile)) {
-      const record = data.profiles[current.pickedProfile][current.category][current.picked];
+      const record = pickedRecord(current);
       if (record && !matches.some(item => item.id === current.picked && item.profile === current.pickedProfile)) {
         matches.unshift({profile:current.pickedProfile,id:current.picked,record,rank:0});
       }
@@ -403,7 +467,9 @@ export function startReference(data, dataBase) {
           ...parentNames.length ? ["父元素 " + parentNames.join("、")] : [],
           ...record.source ? [record.source.join(":")] : []];
         button.append(node("small",subtitle.filter(Boolean).join(" · ")));
-        button.onclick = () => navigate(query,current.profile,current.category,id,profile);
+        if (item !== chosen) {
+          button.onclick = () => pushStep(searchStep(query, current.profile, current.category, id, profile));
+        }
         controls.results.append(button);
       }
       shown += 80;
@@ -415,11 +481,13 @@ export function startReference(data, dataBase) {
     } while (shown <= matches.indexOf(chosen));
     showEntry(chosen,current.category);
   }
-  for (const query of ["rPr","w:r/w:rPr","w:rPrChange/w:rPr","s:worksheet","p:sp","ct:Types"]) {
+  for (const query of ["w:document","s:workbook","s:worksheet","p:presentation","p:sld","a:theme","ct:Types","pr:Relationships"]) {
     const example = node("button",query,"chip");
-    example.onclick = () => navigate(query);
-    document.getElementById("examples").append(example);
+    example.type = "button";
+    example.onclick = () => pushStep(searchStep(query));
+    controls.examples.append(example);
   }
+  controls.examples.hidden = false;
   const home = controls.home;
   home.append(node("h2","按名称或上下文查找"));
   home.append(node("p","输入局部名、带前缀的名称或元素路径。词条提供直属子元素、反向父元素、属性、内容模型和 XSD 出处。"));
@@ -447,10 +515,15 @@ export function startReference(data, dataBase) {
   }
   document.getElementById("search").onsubmit = event => {
     event.preventDefault();
-    navigate(controls.query.value.trim(),controls.profile.value,controls.category.value);
+    const step = searchStep(controls.query.value, controls.profile.value, controls.category.value);
+    navigate(step.query ? [step] : [], step);
   };
-  for (const key of ["profile","category"]) controls[key].onchange = () =>
-    navigate(controls.query.value.trim(),controls.profile.value,controls.category.value);
+  for (const key of ["profile","category"]) controls[key].onchange = () => {
+    const { trail, current } = state();
+    const step = searchStep(controls.query.value, controls.profile.value, controls.category.value);
+    const prefix = step.query === current.query ? trail.slice(0, -1) : [];
+    navigate(step.query ? [...prefix, step] : [], step);
+  };
   window.addEventListener("hashchange", render);
   document.getElementById("status").hidden = true;
   document.getElementById("search").hidden = false;

@@ -5,7 +5,7 @@ const tools = {
   reference: { path: 'reference/', label: '元素字典' },
 };
 
-export function mountSiteNav(current: keyof typeof tools) {
+export function mountSiteNav(current: keyof typeof tools, parent = document.body) {
   const nav = document.createElement('nav');
   nav.className = 'site-nav';
   nav.setAttribute('aria-label', 'OOXML 工具');
@@ -28,6 +28,6 @@ export function mountSiteNav(current: keyof typeof tools) {
     nav.append(link);
   }
 
-  document.body.prepend(nav);
+  parent.prepend(nav);
   return nav;
 }

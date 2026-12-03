@@ -10,11 +10,12 @@
 <link rel="stylesheet" href="./reference.css">
 </head>
 <body>
+<div id="reference-top">
 <header>
   <div class="wrap">
     <h1>OOXML 元素字典</h1>
-    <form id="search" hidden>
-      <input id="query" aria-label="搜索名称或元素路径" placeholder="输入元素名、属性名或路径" spellcheck="false" autocomplete="off">
+    <form id="search" role="search" hidden>
+      <input id="query" name="q" type="search" aria-label="搜索名称或元素路径" placeholder="输入元素名、属性名或路径" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore>
       <select id="profile" aria-label="Schema 体系">
         <option value="all">全部体系</option><option value="strict">Strict</option>
         <option value="transitional">Transitional</option><option value="opc">OPC</option>
@@ -26,9 +27,13 @@
       </select>
       <button class="primary" type="submit">查询</button>
     </form>
-    <div class="examples" id="examples" aria-label="查询示例"></div>
+    <div id="examples" role="group" aria-label="文件入口元素" hidden>
+      <span>文件入口</span>
+    </div>
+    <nav id="trail" aria-label="查询路径" hidden><ol></ol></nav>
   </div>
 </header>
+</div>
 <main class="wrap">
   <noscript><p>此字典的搜索需要启用 JavaScript。</p></noscript>
   <p id="status" role="status" hidden></p>

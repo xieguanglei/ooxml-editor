@@ -1,8 +1,10 @@
   :root {color-scheme:light; --ink:#192721; --muted:#56645c; --line:#dbe1d7; --paper:#f6f7f2; --white:#fff; --green:#14604a; --tint:#e6f0e9; --mono:ui-monospace,SFMono-Regular,Consolas,monospace}
   * {box-sizing:border-box}
   body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+  #reference-top {position:sticky;top:0;z-index:2}
   header {border-bottom:1px solid var(--line);background:#edf2e9}
   .wrap {max-width:1232px;margin:auto;padding:22px 26px}
+  header .wrap {padding-block:14px}
   h1 {margin:0;font-size:29px;line-height:1.2;letter-spacing:-.04em}
   h2 {font-size:23px;margin:0 0 8px;overflow-wrap:anywhere}
   h3 {font-size:16px;margin:0 0 12px}
@@ -11,10 +13,16 @@
   button,input,select {font:inherit;color:inherit}
   button,select {cursor:pointer}
   button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid var(--green);outline-offset:2px}
-  #search {display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-top:17px}
+  #search {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;margin-top:12px}
   input,select,.primary {border:1px solid #b8c6b8;border-radius:7px;padding:9px 12px;background:var(--white);min-width:0}
   .primary {background:var(--green);color:#fff;border-color:var(--green);padding-inline:20px}
-  .examples {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  #examples,#trail {overflow-x:auto;margin-top:8px;padding:2px 3px}
+  #examples {display:flex;align-items:center;gap:7px;white-space:nowrap}
+  #examples > span {font-size:13px;color:var(--muted)}
+  #trail ol {display:flex;align-items:center;gap:7px;list-style:none;margin:0;padding:0;white-space:nowrap;font:13px/1.5 var(--mono)}
+  #trail li {display:flex;align-items:center;gap:7px}
+  #trail [aria-hidden] {color:var(--muted)}
+  #trail [aria-current] {font-weight:600}
   .chip {font:12px/1.4 var(--mono);background:var(--white);border:1px solid var(--line);color:var(--green);border-radius:5px;padding:4px 7px;overflow-wrap:anywhere}
   .chip:hover,.result:hover {background:var(--tint)}
   #layout {display:grid;grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:18px}
@@ -51,6 +59,7 @@
   [hidden] {display:none!important}
   @media(max-width:700px) {
     .wrap {padding:16px 13px}
+    header .wrap {padding-block:10px}
     h1 {font-size:24px}
     #search {grid-template-columns:1fr 1fr auto}
     #search input {grid-column:1/-1}

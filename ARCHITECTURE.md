@@ -4,7 +4,7 @@
 
 本站使用 Vite 多页构建和同一个 GitHub Pages 部署。根页面是 React 编辑器，子页面 `reference/` 是基于原生 JavaScript 的 OOXML 元素字典。两页通过 `src/shared/site-nav.ts` 共享导航，链接使用 Vite 提供的站点根路径。
 
-字典页加载独立的 `reference-data/index.json`，并用 URL fragment 保存查询、体系、类别和选中的声明。Python 生成器从检入的 XSD 和来源清单构建索引、编译诊断及供浏览器打开的原始 XSD。GitHub Actions 把两个页面及其资源一起部署到 Pages，并将独立 HTML 字典和 SQLite 作为单独的制品上传。
+字典页加载独立的 `reference-data/index.json`。URL fragment 中重复的 `q` 参数按访问顺序保存关键词，体系、类别和选中的声明也按位置保存。此前只有一个 `q` 的链接仍可打开。Python 生成器从检入的 XSD 和来源清单构建索引、编译诊断及供浏览器打开的原始 XSD。GitHub Actions 把两个页面及其资源一起部署到 Pages，并将独立 HTML 字典和 SQLite 作为单独的制品上传。
 
 下文描述编辑器模块。编辑器在浏览器内预览和编辑 OOXML 文件（.docx、.xlsx、.pptx）的内部结构。
 

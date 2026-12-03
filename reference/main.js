@@ -2,7 +2,7 @@ import { mountSiteNav } from '../src/shared/site-nav';
 import { registerPwa } from '../src/shared/pwa';
 import { startReference } from './reference';
 
-void registerPwa(mountSiteNav('reference'));
+void registerPwa(mountSiteNav('reference', document.getElementById('reference-top')));
 
 const dataBase = import.meta.env.BASE_URL + 'reference-data/';
 const status = document.getElementById('status');
